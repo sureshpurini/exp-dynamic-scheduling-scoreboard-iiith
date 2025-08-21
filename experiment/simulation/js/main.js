@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const simulationModePanel = document.getElementById('simulation-mode-panel');
     
     // Initialize components
-    let instructionBuilder, instructionList, instructionStatus, functionalUnitStatus, registerResult;
+    let instructionBuilder, instructionList, latencyPanel, instructionStatus, functionalUnitStatus, registerResult;
     
     function initializeComponents() {
         instructionBuilder = new InstructionBuilder(
@@ -35,6 +35,11 @@ document.addEventListener('DOMContentLoaded', () => {
             onInstructionsReordered
         );
         
+        latencyPanel = new LatencyPanel(
+            'latency-panel',
+            scoreboard
+        );
+
         instructionStatus = new InstructionStatus(
             'instruction-status',
             scoreboard,
@@ -62,6 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // Show/hide appropriate panels
         editModePanel.classList.toggle('hidden', scoreboard.simulationStarted);
         simulationModePanel.classList.toggle('hidden', !scoreboard.simulationStarted);
+        if (latencyPanel) {
+            latencyPanel.container.classList.toggle('hidden', scoreboard.simulationStarted);
+        }
         
         // Show/hide buttons
         startButton.classList.toggle('hidden', scoreboard.simulationStarted);
