@@ -11,6 +11,15 @@ class Scoreboard {
         this.pendingActions = new Set(); // Track actions that must be performed in this cycle
     }
 
+    // Update execution cycle latency for a given instruction type
+    setExecutionCycle(type, cycles) {
+        if (this.simulationStarted) {
+            throw new Error("Cannot change execution cycles while simulation is running");
+        }
+
+        this.executionCycles[type] = cycles;
+    }
+
     // Reset the scoreboard to initial state
     reset() {
         this.currentCycle = 0;
